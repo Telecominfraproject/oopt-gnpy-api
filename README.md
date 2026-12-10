@@ -10,6 +10,8 @@ This repository extends GNPy with a FastAPI-based HTTP service, allowing more fl
 [GNPy](https://github.com/Telecominfraproject/oopt-gnpy) is an open-source Python-based library that models and evaluates the performance of optical networks. It is widely used for path computation, QoT (Quality of Transmission) estimation, and network planning.
 
 ## 🚀 Installation
+Requires Python 3.11 or 3.12.
+
 ### Build from Source - Option 1
 Clone the repository and install the package:
 ```bash

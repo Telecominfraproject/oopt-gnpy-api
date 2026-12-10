@@ -7,36 +7,20 @@ on:
 name: GNPY-API-CI
 
 jobs:
-  linters:
-    name: Lint Code
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-        with:
-          fetch-depth: 0
-      - name: Set up Python
-        uses: actions/setup-python@v4
-        with:
-          python-version: '3.10'
-      - name: Install dependencies
-        run: |
-          pip install tox
-      - name: Run linters
-        run: |
-          tox -e linters
-
+  flake8-check:
+    uses: ./.github/workflows/flake8.yml
   build:
     name: Tox test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: fedora-python/tox-github-action@v37.0
+      - uses: fedora-python/tox-github-action@v38.0
         with:
           tox_env: ${{ matrix.tox_env }}
           dnf_install: ${{ matrix.dnf_install }}
-      - uses: codecov/codecov-action@v3.1.1
+      - uses: codecov/codecov-action@v4
         if: ${{ endswith(matrix.tox_env, '-cover') }}
         with:
           files: ${{ github.workspace }}/cover/coverage.xml
@@ -44,14 +28,30 @@ jobs:
       fail-fast: false
       matrix:
         tox_env:
-          - py38
-          - py39
-          - py310
           - py311
           - py312-cover
         include:
           - tox_env: docs
             dnf_install: graphviz
+
+  docker-check:
+    name: Docker image build check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          tags: telecominfraproject/oopt-gnpy-api:ci
 
   release-build:
     runs-on: ubuntu-latest
@@ -96,10 +96,10 @@ jobs:
     name: Tests on other platforms
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python_version }}
       - run: |
@@ -117,19 +117,19 @@ jobs:
             python_version: "3.11"
           - os: windows-2025
             python_version: "3.12"
-          - os: macos-14
-            python_version: "3.12"
           - os: macos-15
+            python_version: "3.12"
+          - os: macos-26
             python_version: "3.12"
   paywalled-platforms:
     name: Tests on paywalled platforms
     if: github.repository_owner == 'Telecominfraproject'
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python_version }}
       - run: |
@@ -139,5 +139,5 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: macos-14-xlarge # Apple M1 CPU
+          - os: macos-15-xlarge # Apple M-series CPU
             python_version: "3.12"
