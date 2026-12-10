@@ -30,15 +30,15 @@
                     },
                     {
                         "metric-type": "PDL_penalty",
-                        "accumulative-value": "not evaluated"
+                        "accumulative-value": null
                     },
                     {
                         "metric-type": "CD_penalty",
-                        "accumulative-value": "not evaluated"
+                        "accumulative-value": null
                     },
                     {
                         "metric-type": "PMD_penalty",
-                        "accumulative-value": "not evaluated"
+                        "accumulative-value": null
                     },
                     {
                         "metric-type": "reference_power",
@@ -241,15 +241,15 @@
                     },
                     {
                         "metric-type": "PDL_penalty",
-                        "accumulative-value": "not evaluated"
+                        "accumulative-value": null
                     },
                     {
                         "metric-type": "CD_penalty",
-                        "accumulative-value": "not evaluated"
+                        "accumulative-value": null
                     },
                     {
                         "metric-type": "PMD_penalty",
-                        "accumulative-value": "not evaluated"
+                        "accumulative-value": null
                     },
                     {
                         "metric-type": "reference_power",
@@ -572,15 +572,15 @@
                     },
                     {
                         "metric-type": "PDL_penalty",
-                        "accumulative-value": "not evaluated"
+                        "accumulative-value": null
                     },
                     {
                         "metric-type": "CD_penalty",
-                        "accumulative-value": "not evaluated"
+                        "accumulative-value": null
                     },
                     {
                         "metric-type": "PMD_penalty",
-                        "accumulative-value": "not evaluated"
+                        "accumulative-value": null
                     },
                     {
                         "metric-type": "reference_power",
@@ -783,15 +783,15 @@
                     },
                     {
                         "metric-type": "PDL_penalty",
-                        "accumulative-value": "not evaluated"
+                        "accumulative-value": null
                     },
                     {
                         "metric-type": "CD_penalty",
-                        "accumulative-value": "not evaluated"
+                        "accumulative-value": null
                     },
                     {
                         "metric-type": "PMD_penalty",
-                        "accumulative-value": "not evaluated"
+                        "accumulative-value": null
                     },
                     {
                         "metric-type": "reference_power",
@@ -829,15 +829,15 @@
                     },
                     {
                         "metric-type": "PDL_penalty",
-                        "accumulative-value": "not evaluated"
+                        "accumulative-value": null
                     },
                     {
                         "metric-type": "CD_penalty",
-                        "accumulative-value": "not evaluated"
+                        "accumulative-value": null
                     },
                     {
                         "metric-type": "PMD_penalty",
-                        "accumulative-value": "not evaluated"
+                        "accumulative-value": null
                     },
                     {
                         "metric-type": "reference_power",
@@ -1162,15 +1162,15 @@
                         },
                         {
                             "metric-type": "PDL_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "CD_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "PMD_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "reference_power",
@@ -1208,15 +1208,15 @@
                         },
                         {
                             "metric-type": "PDL_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "CD_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "PMD_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "reference_power",
@@ -1321,7 +1321,7 @@
                     "path-metric": [
                         {
                             "metric-type": "SNR-bandwidth",
-                            "accumulative-value": 6.84
+                            "accumulative-value": 6.85
                         },
                         {
                             "metric-type": "SNR-0.1nm",
@@ -1345,15 +1345,15 @@
                         },
                         {
                             "metric-type": "PDL_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "CD_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "PMD_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "reference_power",
@@ -1367,7 +1367,7 @@
                     "z-a-path-metric": [
                         {
                             "metric-type": "SNR-bandwidth",
-                            "accumulative-value": 6.84
+                            "accumulative-value": 6.85
                         },
                         {
                             "metric-type": "SNR-0.1nm",
@@ -1391,15 +1391,15 @@
                         },
                         {
                             "metric-type": "PDL_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "CD_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "PMD_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "reference_power",
@@ -1528,15 +1528,15 @@
                         },
                         {
                             "metric-type": "PDL_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "CD_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "PMD_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "reference_power",
@@ -1574,15 +1574,15 @@
                         },
                         {
                             "metric-type": "PDL_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "CD_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "PMD_penalty",
-                            "accumulative-value": "not evaluated"
+                            "accumulative-value": null
                         },
                         {
                             "metric-type": "reference_power",

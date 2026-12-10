@@ -10,7 +10,7 @@ This repository extends GNPy with a FastAPI-based HTTP service, allowing more fl
 [GNPy](https://github.com/Telecominfraproject/oopt-gnpy) is an open-source Python-based library that models and evaluates the performance of optical networks. It is widely used for path computation, QoT (Quality of Transmission) estimation, and network planning.
 
 ## 🚀 Installation
-Requires Python 3.11 or 3.12.
+Requires Python 3.11 or 3.12 and GNPy 3.0.1.
 
 ### Build from Source - Option 1
 Clone the repository and install the package:
@@ -55,9 +55,14 @@ Different versions of this interface extension are compatible with specific vers
 
 | Interface Version | Compatible GNPy Version | Notes                             |
 |-------------------|-------------------------|-----------------------------------|
+| Unreleased        | `3.0.1`                 | Python 3.11 and 3.12              |
 | `v1.0.x`          | `2.14`                  | FastAPI service, OpenAPI support  |
 | `v0.2.x`          | `2.14`                  | YANG model validation             |
 | `v0.1.x`          | `>=2.12.1`              | Initial release                   |
+
+With GNPy 3, unevaluated PDL, CD and PMD penalties are returned as JSON `null`
+instead of the string `"not evaluated"`. Computed metrics are returned directly
+from GNPy and may differ from results obtained with GNPy 2.14.
 
 ⚠️ If you use an incompatible combination, some features may not work correctly or may produce unexpected errors.
 
