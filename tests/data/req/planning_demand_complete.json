@@ -1,0 +1,2095 @@
+{
+  "gnpy-api:api": {
+    "gnpy-path-computation:services": {
+      "path-request": [
+        {
+          "request-id": "0",
+          "source": "trx Alice",
+          "destination": "trx Bob",
+          "src-tp-id": "trx Alice",
+          "dst-tp-id": "trx Bob",
+          "bidirectional": false,
+          "path-constraints": {
+            "te-bandwidth": {
+              "technology": "flexi-grid",
+              "trx_type": "Voyager",
+              "trx_mode": "mode 1",
+              "effective-freq-slot": [
+                {
+                  "N": 0,
+                  "M": 12
+                }
+              ],
+              "spacing": "50000000000.0",
+              "path_bandwidth": "100000000000.0"
+            }
+          }
+        },
+        {
+          "request-id": "1",
+          "source": "trx Alice",
+          "destination": "trx Bob",
+          "src-tp-id": "trx Alice",
+          "dst-tp-id": "trx Bob",
+          "bidirectional": false,
+          "path-constraints": {
+            "te-bandwidth": {
+              "technology": "flexi-grid",
+              "trx_type": "Voyager",
+              "trx_mode": "mode 1",
+              "spacing": "50000000000.0",
+              "path_bandwidth": "100000000000.0"
+            }
+          }
+        },
+        {
+          "request-id": "2",
+          "source": "trx Alice",
+          "destination": "trx Bob",
+          "src-tp-id": "trx Alice",
+          "dst-tp-id": "trx Bob",
+          "bidirectional": false,
+          "path-constraints": {
+            "te-bandwidth": {
+              "technology": "flexi-grid",
+              "trx_type": "Voyager",
+              "trx_mode": "mode 2",
+              "spacing": "100000000000.0",
+              "path_bandwidth": "100000000000.0"
+            }
+          }
+        },
+        {
+          "request-id": "3",
+          "source": "trx Alice",
+          "destination": "trx Bob",
+          "src-tp-id": "trx Alice",
+          "dst-tp-id": "trx Bob",
+          "bidirectional": true,
+          "path-constraints": {
+            "te-bandwidth": {
+              "technology": "flexi-grid",
+              "trx_type": "Voyager",
+              "spacing": "50000000000.0",
+              "path_bandwidth": "100000000000.0"
+            }
+          },
+          "explicit-route-objects": {
+            "route-object-include-exclude": [
+              {
+                "index": 0,
+                "explicit-route-usage": "route-include-ero",
+                "num-unnum-hop": {
+                  "node-id": "roadm Carol",
+                  "link-tp-id": "link-tp-id is not used",
+                  "hop-type": "LOOSE"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "request-id": "4",
+          "source": "trx Alice",
+          "destination": "trx Bob",
+          "src-tp-id": "remove",
+          "dst-tp-id": "remove",
+          "bidirectional": true,
+          "path-constraints": {
+            "te-bandwidth": {
+              "technology": "flexi-grid",
+              "trx_type": "Voyager",
+              "effective-freq-slot": [
+                {
+                  "N": -284,
+                  "M": 12
+                }
+              ],
+              "spacing": "50000000000.0",
+              "path_bandwidth": "100000000000.0"
+            }
+          }
+        },
+        {
+          "request-id": "5",
+          "source": "trx Bob1",
+          "destination": "trx Carol1",
+          "src-tp-id": "trx Bob1",
+          "dst-tp-id": "trx Carol1",
+          "bidirectional": true,
+          "path-constraints": {
+            "te-bandwidth": {
+              "technology": "flexi-grid",
+              "trx_type": "vendorA_trx-type1",
+              "spacing": "100000000000.0",
+              "path_bandwidth": "100000000000.0"
+            }
+          }
+        },
+        {
+          "request-id": "6",
+          "source": "trx Bob1",
+          "destination": "trx Carol1",
+          "src-tp-id": "trx Bob1",
+          "dst-tp-id": "trx Carol1",
+          "bidirectional": true,
+          "path-constraints": {
+            "te-bandwidth": {
+              "technology": "flexi-grid",
+              "trx_type": "Voyager",
+              "trx_mode": "mode 1",
+              "spacing": "50000000000.0",
+              "path_bandwidth": "100000000000.0"
+            }
+          }
+        },
+        {
+          "request-id": "7",
+          "source": "trx Bob1",
+          "destination": "trx Carol",
+          "src-tp-id": "trx Bob1",
+          "dst-tp-id": "trx Carol",
+          "bidirectional": true,
+          "path-constraints": {
+            "te-bandwidth": {
+              "technology": "flexi-grid",
+              "trx_type": "Voyager",
+              "trx_mode": "mode 1",
+              "spacing": "50000000000.0",
+              "path_bandwidth": "100000000000.0"
+            }
+          }
+        }
+      ],
+      "synchronization": [
+        {
+          "synchronization-id": "1",
+          "svec": {
+            "relaxable": false,
+            "disjointness": "node link",
+            "request-id-number": [
+              "1",
+              "0"
+            ]
+          }
+        }
+      ]
+    },
+    "gnpy-network-topology:topology": {
+      "elements": [
+        {
+          "uid": "trx Alice",
+          "type": "Transceiver",
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Alice",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "trx Bob",
+          "type": "Transceiver",
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Bob",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "trx Carol",
+          "type": "Transceiver",
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Carol",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "trx Bob1",
+          "type": "Transceiver",
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Bob",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "trx Carol1",
+          "type": "Transceiver",
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Carol",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "roadm Alice",
+          "type": "Roadm",
+          "params": {
+            "target_pch_out_db": "-20.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Alice",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "roadm Bob",
+          "type": "Roadm",
+          "params": {
+            "target_pch_out_db": "-20.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Bob",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "roadm Carol",
+          "type": "Roadm",
+          "params": {
+            "target_pch_out_db": "-20.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Carol",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "roadm Bob1",
+          "type": "Roadm",
+          "params": {
+            "target_pch_out_db": "-20.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Bob",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "roadm Carol1",
+          "type": "Roadm",
+          "params": {
+            "target_pch_out_db": "-20.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Carol",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "fiber (Alice → Bob)-",
+          "type": "Fiber",
+          "type_variety": "SSMF",
+          "params": {
+            "length": "75.0",
+            "loss_coef": "0.2",
+            "length_units": "km",
+            "att_in": "0.0",
+            "con_in": "0.0",
+            "con_out": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "null",
+              "region": "null"
+            }
+          }
+        },
+        {
+          "uid": "fiber (Bob → Carol)-",
+          "type": "Fiber",
+          "type_variety": "SSMF",
+          "params": {
+            "length": "80.0",
+            "loss_coef": "0.2",
+            "length_units": "km",
+            "att_in": "0.0",
+            "con_in": "0.0",
+            "con_out": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "null",
+              "region": "null"
+            }
+          }
+        },
+        {
+          "uid": "fiber (Bob1 → Carol1)-",
+          "type": "Fiber",
+          "type_variety": "SSMF",
+          "params": {
+            "length": "80.0",
+            "loss_coef": "0.5",
+            "length_units": "km",
+            "att_in": "0.0",
+            "con_in": "0.0",
+            "con_out": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "null",
+              "region": "null"
+            }
+          }
+        },
+        {
+          "uid": "fiber (Carol → Dan)-",
+          "type": "Fiber",
+          "type_variety": "SSMF",
+          "params": {
+            "length": "83.0",
+            "loss_coef": "0.2",
+            "length_units": "km",
+            "att_in": "0.0",
+            "con_in": "0.0",
+            "con_out": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "null",
+              "region": "null"
+            }
+          }
+        },
+        {
+          "uid": "fiber (Dan → Alice)-",
+          "type": "Fiber",
+          "type_variety": "SSMF",
+          "params": {
+            "length": "60.0",
+            "loss_coef": "0.2",
+            "length_units": "km",
+            "att_in": "0.0",
+            "con_in": "0.0",
+            "con_out": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "null",
+              "region": "null"
+            }
+          }
+        },
+        {
+          "uid": "fiber (Bob → Alice)-",
+          "type": "Fiber",
+          "type_variety": "SSMF",
+          "params": {
+            "length": "75.0",
+            "loss_coef": "0.2",
+            "length_units": "km",
+            "att_in": "0.0",
+            "con_in": "0.0",
+            "con_out": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "null",
+              "region": "null"
+            }
+          }
+        },
+        {
+          "uid": "fiber (Carol → Bob)-",
+          "type": "Fiber",
+          "type_variety": "SSMF",
+          "params": {
+            "length": "80.0",
+            "loss_coef": "0.2",
+            "length_units": "km",
+            "att_in": "0.0",
+            "con_in": "0.0",
+            "con_out": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "null",
+              "region": "null"
+            }
+          }
+        },
+        {
+          "uid": "fiber (Carol1 → Bob1)-",
+          "type": "Fiber",
+          "type_variety": "SSMF",
+          "params": {
+            "length": "80.0",
+            "loss_coef": "0.5",
+            "length_units": "km",
+            "att_in": "0.0",
+            "con_in": "0.0",
+            "con_out": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "null",
+              "region": "null"
+            }
+          }
+        },
+        {
+          "uid": "fiber (Dan → Carol)-",
+          "type": "Fiber",
+          "type_variety": "SSMF",
+          "params": {
+            "length": "83.0",
+            "loss_coef": "0.2",
+            "length_units": "km",
+            "att_in": "0.0",
+            "con_in": "0.0",
+            "con_out": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "null",
+              "region": "null"
+            }
+          }
+        },
+        {
+          "uid": "fiber (Alice → Dan)-",
+          "type": "Fiber",
+          "type_variety": "SSMF",
+          "params": {
+            "length": "60.0",
+            "loss_coef": "0.2",
+            "length_units": "km",
+            "att_in": "0.0",
+            "con_in": "0.0",
+            "con_out": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "null",
+              "region": "null"
+            }
+          }
+        },
+        {
+          "uid": "east edfa in Alice to Bob",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "18.5",
+            "delta_p": "-1.5",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Alice",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "east edfa in Bob to Carol",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "19.0",
+            "delta_p": "-1.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Bob",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "east edfa in Bob1 to Carol1",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "19.0",
+            "delta_p": "-1.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Bob",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "east edfa in Carol to Dan",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "19.0",
+            "delta_p": "-1.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Carol",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "east edfa in Dan to Alice",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "15.6",
+            "delta_p": "-2.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Dan",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "east edfa in Bob to Alice",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "18.5",
+            "delta_p": "-1.5",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Bob",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "east edfa in Alice to Dan",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "18.0",
+            "delta_p": "-2.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Alice",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "east edfa in Carol to Bob",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "19.0",
+            "delta_p": "-1.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Carol",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "east edfa in Carol1 to Bob1",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "19.0",
+            "delta_p": "-1.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Carol",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "west edfa in Alice to Bob",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "16.5",
+            "delta_p": "0.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Alice",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "west edfa in Bob to Carol",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "17.0",
+            "delta_p": "0.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Bob",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "west edfa in Bob1 to Carol1",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "17.0",
+            "delta_p": "0.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Bob",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "west edfa in Carol to Dan",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "17.6",
+            "delta_p": "0.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Carol",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "west edfa in Dan to Alice",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "13.0",
+            "delta_p": "-1.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Dan",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "west edfa in Bob to Alice",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "16.5",
+            "delta_p": "0.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Bob",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "west edfa in Alice to Dan",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "14.0",
+            "delta_p": "0.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Alice",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "west edfa in Carol to Bob",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "17.0",
+            "delta_p": "0.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Carol",
+              "region": ""
+            }
+          }
+        },
+        {
+          "uid": "west edfa in Carol1 to Bob1",
+          "type": "Edfa",
+          "type_variety": "std_medium_gain",
+          "operational": {
+            "gain_target": "17.0",
+            "delta_p": "0.0",
+            "tilt_target": "0.0",
+            "out_voa": "0.0"
+          },
+          "metadata": {
+            "location": {
+              "latitude": "0.0",
+              "longitude": "0.0",
+              "city": "Carol",
+              "region": ""
+            }
+          }
+        }
+      ],
+      "connections": [
+        {
+          "from_node": "trx Alice",
+          "to_node": "roadm Alice"
+        },
+        {
+          "from_node": "trx Bob",
+          "to_node": "roadm Bob"
+        },
+        {
+          "from_node": "trx Bob1",
+          "to_node": "roadm Bob1"
+        },
+        {
+          "from_node": "trx Carol",
+          "to_node": "roadm Carol"
+        },
+        {
+          "from_node": "trx Carol1",
+          "to_node": "roadm Carol1"
+        },
+        {
+          "from_node": "roadm Alice",
+          "to_node": "east edfa in Alice to Bob"
+        },
+        {
+          "from_node": "roadm Alice",
+          "to_node": "east edfa in Alice to Dan"
+        },
+        {
+          "from_node": "roadm Alice",
+          "to_node": "trx Alice"
+        },
+        {
+          "from_node": "roadm Bob",
+          "to_node": "east edfa in Bob to Alice"
+        },
+        {
+          "from_node": "roadm Bob1",
+          "to_node": "east edfa in Bob1 to Carol1"
+        },
+        {
+          "from_node": "roadm Bob",
+          "to_node": "east edfa in Bob to Carol"
+        },
+        {
+          "from_node": "roadm Bob",
+          "to_node": "trx Bob"
+        },
+        {
+          "from_node": "roadm Bob1",
+          "to_node": "trx Bob1"
+        },
+        {
+          "from_node": "roadm Carol",
+          "to_node": "east edfa in Carol to Bob"
+        },
+        {
+          "from_node": "roadm Carol1",
+          "to_node": "east edfa in Carol1 to Bob1"
+        },
+        {
+          "from_node": "roadm Carol",
+          "to_node": "east edfa in Carol to Dan"
+        },
+        {
+          "from_node": "roadm Carol",
+          "to_node": "trx Carol"
+        },
+        {
+          "from_node": "roadm Carol1",
+          "to_node": "trx Carol1"
+        },
+        {
+          "from_node": "fiber (Alice → Bob)-",
+          "to_node": "west edfa in Bob to Alice"
+        },
+        {
+          "from_node": "fiber (Bob → Carol)-",
+          "to_node": "west edfa in Carol to Bob"
+        },
+        {
+          "from_node": "fiber (Bob1 → Carol1)-",
+          "to_node": "west edfa in Carol1 to Bob1"
+        },
+        {
+          "from_node": "fiber (Carol → Dan)-",
+          "to_node": "east edfa in Dan to Alice"
+        },
+        {
+          "from_node": "fiber (Dan → Alice)-",
+          "to_node": "west edfa in Alice to Dan"
+        },
+        {
+          "from_node": "fiber (Bob → Alice)-",
+          "to_node": "west edfa in Alice to Bob"
+        },
+        {
+          "from_node": "fiber (Carol → Bob)-",
+          "to_node": "west edfa in Bob to Carol"
+        },
+        {
+          "from_node": "fiber (Carol1 → Bob1)-",
+          "to_node": "west edfa in Bob1 to Carol1"
+        },
+        {
+          "from_node": "fiber (Dan → Carol)-",
+          "to_node": "west edfa in Carol to Dan"
+        },
+        {
+          "from_node": "fiber (Alice → Dan)-",
+          "to_node": "west edfa in Dan to Alice"
+        },
+        {
+          "from_node": "east edfa in Alice to Bob",
+          "to_node": "fiber (Alice → Bob)-"
+        },
+        {
+          "from_node": "east edfa in Bob to Carol",
+          "to_node": "fiber (Bob → Carol)-"
+        },
+        {
+          "from_node": "east edfa in Bob1 to Carol1",
+          "to_node": "fiber (Bob1 → Carol1)-"
+        },
+        {
+          "from_node": "east edfa in Carol to Dan",
+          "to_node": "fiber (Carol → Dan)-"
+        },
+        {
+          "from_node": "east edfa in Dan to Alice",
+          "to_node": "fiber (Dan → Alice)-"
+        },
+        {
+          "from_node": "east edfa in Bob to Alice",
+          "to_node": "fiber (Bob → Alice)-"
+        },
+        {
+          "from_node": "east edfa in Alice to Dan",
+          "to_node": "fiber (Alice → Dan)-"
+        },
+        {
+          "from_node": "east edfa in Carol to Bob",
+          "to_node": "fiber (Carol → Bob)-"
+        },
+        {
+          "from_node": "east edfa in Carol1 to Bob1",
+          "to_node": "fiber (Carol1 → Bob1)-"
+        },
+        {
+          "from_node": "west edfa in Alice to Bob",
+          "to_node": "roadm Alice"
+        },
+        {
+          "from_node": "west edfa in Bob to Carol",
+          "to_node": "roadm Bob"
+        },
+        {
+          "from_node": "west edfa in Bob1 to Carol1",
+          "to_node": "roadm Bob1"
+        },
+        {
+          "from_node": "west edfa in Carol to Dan",
+          "to_node": "roadm Carol"
+        },
+        {
+          "from_node": "west edfa in Dan to Alice",
+          "to_node": "fiber (Dan → Carol)-"
+        },
+        {
+          "from_node": "west edfa in Bob to Alice",
+          "to_node": "roadm Bob"
+        },
+        {
+          "from_node": "west edfa in Alice to Dan",
+          "to_node": "roadm Alice"
+        },
+        {
+          "from_node": "west edfa in Carol to Bob",
+          "to_node": "roadm Carol"
+        },
+        {
+          "from_node": "west edfa in Carol1 to Bob1",
+          "to_node": "roadm Carol1"
+        }
+      ]
+    },
+    "gnpy-eqpt-config:equipment": {
+      "Edfa": [
+        {
+          "type_variety": "high_detail_model_example",
+          "type_def": "advanced_model",
+          "gain_flatmax": "25.0",
+          "gain_min": "15.0",
+          "p_max": "21.0",
+          "advanced_config_from_json": "api-custom-edfa.json",
+          "out_voa_auto": false,
+          "allowed_for_design": false
+        },
+        {
+          "type_variety": "Juniper_BoosterHG",
+          "type_def": "advanced_model",
+          "gain_flatmax": "25.0",
+          "gain_min": "10.0",
+          "p_max": "21.0",
+          "advanced_config_from_json": "Juniper-BoosterHG.json",
+          "out_voa_auto": false,
+          "allowed_for_design": false
+        },
+        {
+          "type_variety": "operator_model_example",
+          "type_def": "variable_gain",
+          "gain_flatmax": "26.0",
+          "gain_min": "15.0",
+          "p_max": "23.0",
+          "nf_min": "6.0",
+          "nf_max": "10.0",
+          "out_voa_auto": false,
+          "allowed_for_design": false
+        },
+        {
+          "type_variety": "low_noise",
+          "type_def": "openroadm",
+          "gain_flatmax": "27.0",
+          "gain_min": "12.0",
+          "p_max": "22.0",
+          "allowed_for_design": false,
+          "nf_coef": [
+            {
+              "coef_order": 0,
+              "nf_coef": "-0.0008104"
+            },
+            {
+              "coef_order": 1,
+              "nf_coef": "-0.06221"
+            },
+            {
+              "coef_order": 2,
+              "nf_coef": "-0.5889"
+            },
+            {
+              "coef_order": 3,
+              "nf_coef": "37.62"
+            }
+          ]
+        },
+        {
+          "type_variety": "standard",
+          "type_def": "openroadm",
+          "gain_flatmax": "27.0",
+          "gain_min": "12.0",
+          "p_max": "22.0",
+          "allowed_for_design": false,
+          "nf_coef": [
+            {
+              "coef_order": 0,
+              "nf_coef": "-0.0005952"
+            },
+            {
+              "coef_order": 1,
+              "nf_coef": "-0.0625"
+            },
+            {
+              "coef_order": 2,
+              "nf_coef": "-1.071"
+            },
+            {
+              "coef_order": 3,
+              "nf_coef": "28.99"
+            }
+          ]
+        },
+        {
+          "type_variety": "std_high_gain",
+          "type_def": "variable_gain",
+          "gain_flatmax": "35.0",
+          "gain_min": "25.0",
+          "p_max": "21.0",
+          "nf_min": "5.5",
+          "nf_max": "7.0",
+          "out_voa_auto": false,
+          "allowed_for_design": true
+        },
+        {
+          "type_variety": "std_medium_gain",
+          "type_def": "variable_gain",
+          "gain_flatmax": "26.0",
+          "gain_min": "15.0",
+          "p_max": "23.0",
+          "nf_min": "6.0",
+          "nf_max": "10.0",
+          "out_voa_auto": false,
+          "allowed_for_design": true
+        },
+        {
+          "type_variety": "std_low_gain",
+          "type_def": "variable_gain",
+          "gain_flatmax": "16.0",
+          "gain_min": "8.0",
+          "p_max": "23.0",
+          "nf_min": "6.5",
+          "nf_max": "11.0",
+          "out_voa_auto": false,
+          "allowed_for_design": true
+        },
+        {
+          "type_variety": "high_power",
+          "type_def": "variable_gain",
+          "gain_flatmax": "16.0",
+          "gain_min": "8.0",
+          "p_max": "25.0",
+          "nf_min": "9.0",
+          "nf_max": "15.0",
+          "out_voa_auto": false,
+          "allowed_for_design": false
+        },
+        {
+          "type_variety": "std_fixed_gain",
+          "type_def": "fixed_gain",
+          "gain_flatmax": "21.0",
+          "gain_min": "20.0",
+          "p_max": "21.0",
+          "nf0": "5.5",
+          "allowed_for_design": false
+        },
+        {
+          "type_variety": "4pumps_raman",
+          "type_def": "fixed_gain",
+          "gain_flatmax": "12.0",
+          "gain_min": "12.0",
+          "p_max": "21.0",
+          "nf0": "-1.0",
+          "allowed_for_design": false
+        },
+        {
+          "type_variety": "hybrid_4pumps_lowgain",
+          "type_def": "dual_stage",
+          "raman": true,
+          "gain_min": "25.0",
+          "preamp_variety": "4pumps_raman",
+          "booster_variety": "std_low_gain",
+          "allowed_for_design": true
+        },
+        {
+          "type_variety": "hybrid_4pumps_mediumgain",
+          "type_def": "dual_stage",
+          "raman": true,
+          "gain_min": "25.0",
+          "preamp_variety": "4pumps_raman",
+          "booster_variety": "std_medium_gain",
+          "allowed_for_design": true
+        },
+        {
+          "type_variety": "medium+low_gain",
+          "type_def": "dual_stage",
+          "gain_min": "25.0",
+          "preamp_variety": "std_medium_gain",
+          "booster_variety": "std_low_gain",
+          "allowed_for_design": true
+        },
+        {
+          "type_variety": "medium+high_power",
+          "type_def": "dual_stage",
+          "gain_min": "25.0",
+          "preamp_variety": "std_medium_gain",
+          "booster_variety": "high_power",
+          "allowed_for_design": false
+        }
+      ],
+      "Fiber": [
+        {
+          "type_variety": "SSMF",
+          "dispersion": "0.0000167",
+          "gamma": "0.00127",
+          "pmd_coef": "0.000000000000001265"
+        },
+        {
+          "type_variety": "NZDF",
+          "dispersion": "0.000005",
+          "gamma": "0.00146",
+          "pmd_coef": "0.000000000000001265"
+        },
+        {
+          "type_variety": "LOF",
+          "dispersion": "0.000022",
+          "gamma": "0.000843",
+          "pmd_coef": "0.000000000000001265"
+        }
+      ],
+      "RamanFiber": [
+        {
+          "type_variety": "SSMF",
+          "dispersion": "0.0000167",
+          "gamma": "0.00127",
+          "pmd_coef": "0.000000000000001265",
+          "raman_efficiency": [
+            {
+              "frequency_offset": "0.0",
+              "cr": "0.0"
+            },
+            {
+              "frequency_offset": "500000000000.0",
+              "cr": "0.0000094"
+            },
+            {
+              "frequency_offset": "1000000000000.0",
+              "cr": "0.0000292"
+            },
+            {
+              "frequency_offset": "1500000000000.0",
+              "cr": "0.0000488"
+            },
+            {
+              "frequency_offset": "2000000000000.0",
+              "cr": "0.0000682"
+            },
+            {
+              "frequency_offset": "2500000000000.0",
+              "cr": "0.0000831"
+            },
+            {
+              "frequency_offset": "3000000000000.0",
+              "cr": "0.000094"
+            },
+            {
+              "frequency_offset": "3500000000000.0",
+              "cr": "0.0001014"
+            },
+            {
+              "frequency_offset": "4000000000000.0",
+              "cr": "0.0001069"
+            },
+            {
+              "frequency_offset": "4500000000000.0",
+              "cr": "0.0001119"
+            },
+            {
+              "frequency_offset": "5000000000000.0",
+              "cr": "0.0001217"
+            },
+            {
+              "frequency_offset": "5500000000000.0",
+              "cr": "0.0001268"
+            },
+            {
+              "frequency_offset": "6000000000000.0",
+              "cr": "0.0001365"
+            },
+            {
+              "frequency_offset": "6500000000000.0",
+              "cr": "0.000149"
+            },
+            {
+              "frequency_offset": "7000000000000.0",
+              "cr": "0.000165"
+            },
+            {
+              "frequency_offset": "7500000000000.0",
+              "cr": "0.000181"
+            },
+            {
+              "frequency_offset": "8000000000000.0",
+              "cr": "0.0001977"
+            },
+            {
+              "frequency_offset": "8500000000000.0",
+              "cr": "0.0002192"
+            },
+            {
+              "frequency_offset": "9000000000000.0",
+              "cr": "0.0002469"
+            },
+            {
+              "frequency_offset": "9500000000000.0",
+              "cr": "0.0002749"
+            },
+            {
+              "frequency_offset": "10000000000000.0",
+              "cr": "0.0002999"
+            },
+            {
+              "frequency_offset": "10500000000000.0",
+              "cr": "0.0003206"
+            },
+            {
+              "frequency_offset": "11000000000000.0",
+              "cr": "0.0003405"
+            },
+            {
+              "frequency_offset": "11500000000000.0",
+              "cr": "0.0003592"
+            },
+            {
+              "frequency_offset": "12000000000000.0",
+              "cr": "0.000374"
+            },
+            {
+              "frequency_offset": "12500000000000.0",
+              "cr": "0.0003826"
+            },
+            {
+              "frequency_offset": "12750000000000.0",
+              "cr": "0.0003841"
+            },
+            {
+              "frequency_offset": "13000000000000.0",
+              "cr": "0.0003826"
+            },
+            {
+              "frequency_offset": "13250000000000.0",
+              "cr": "0.0003802"
+            },
+            {
+              "frequency_offset": "13500000000000.0",
+              "cr": "0.0003756"
+            },
+            {
+              "frequency_offset": "14000000000000.0",
+              "cr": "0.0003549"
+            },
+            {
+              "frequency_offset": "14500000000000.0",
+              "cr": "0.0003795"
+            },
+            {
+              "frequency_offset": "14750000000000.0",
+              "cr": "0.000344"
+            },
+            {
+              "frequency_offset": "15000000000000.0",
+              "cr": "0.0002933"
+            },
+            {
+              "frequency_offset": "15500000000000.0",
+              "cr": "0.0002024"
+            },
+            {
+              "frequency_offset": "16000000000000.0",
+              "cr": "0.0001158"
+            },
+            {
+              "frequency_offset": "16500000000000.0",
+              "cr": "0.0000846"
+            },
+            {
+              "frequency_offset": "17000000000000.0",
+              "cr": "0.0000714"
+            },
+            {
+              "frequency_offset": "17500000000000.0",
+              "cr": "0.0000686"
+            },
+            {
+              "frequency_offset": "18000000000000.0",
+              "cr": "0.000085"
+            },
+            {
+              "frequency_offset": "18250000000000.0",
+              "cr": "0.0000893"
+            },
+            {
+              "frequency_offset": "18500000000000.0",
+              "cr": "0.0000901"
+            },
+            {
+              "frequency_offset": "18750000000000.0",
+              "cr": "0.0000815"
+            },
+            {
+              "frequency_offset": "19000000000000.0",
+              "cr": "0.0000667"
+            },
+            {
+              "frequency_offset": "19500000000000.0",
+              "cr": "0.0000437"
+            },
+            {
+              "frequency_offset": "20000000000000.0",
+              "cr": "0.0000328"
+            },
+            {
+              "frequency_offset": "20500000000000.0",
+              "cr": "0.0000296"
+            },
+            {
+              "frequency_offset": "21000000000000.0",
+              "cr": "0.0000265"
+            },
+            {
+              "frequency_offset": "21500000000000.0",
+              "cr": "0.0000257"
+            },
+            {
+              "frequency_offset": "22000000000000.0",
+              "cr": "0.0000281"
+            },
+            {
+              "frequency_offset": "22500000000000.0",
+              "cr": "0.0000308"
+            },
+            {
+              "frequency_offset": "23000000000000.0",
+              "cr": "0.0000367"
+            },
+            {
+              "frequency_offset": "23500000000000.0",
+              "cr": "0.0000585"
+            },
+            {
+              "frequency_offset": "24000000000000.0",
+              "cr": "0.0000663"
+            },
+            {
+              "frequency_offset": "24500000000000.0",
+              "cr": "0.0000636"
+            },
+            {
+              "frequency_offset": "25000000000000.0",
+              "cr": "0.000055"
+            },
+            {
+              "frequency_offset": "25500000000000.0",
+              "cr": "0.0000406"
+            },
+            {
+              "frequency_offset": "26000000000000.0",
+              "cr": "0.0000277"
+            },
+            {
+              "frequency_offset": "26500000000000.0",
+              "cr": "0.0000242"
+            },
+            {
+              "frequency_offset": "27000000000000.0",
+              "cr": "0.0000187"
+            },
+            {
+              "frequency_offset": "27500000000000.0",
+              "cr": "0.000016"
+            },
+            {
+              "frequency_offset": "28000000000000.0",
+              "cr": "0.000014"
+            },
+            {
+              "frequency_offset": "28500000000000.0",
+              "cr": "0.0000113"
+            },
+            {
+              "frequency_offset": "29000000000000.0",
+              "cr": "0.0000105"
+            },
+            {
+              "frequency_offset": "29500000000000.0",
+              "cr": "0.0000098"
+            },
+            {
+              "frequency_offset": "30000000000000.0",
+              "cr": "0.0000098"
+            },
+            {
+              "frequency_offset": "30500000000000.0",
+              "cr": "0.0000113"
+            },
+            {
+              "frequency_offset": "31000000000000.0",
+              "cr": "0.0000164"
+            },
+            {
+              "frequency_offset": "31500000000000.0",
+              "cr": "0.0000195"
+            },
+            {
+              "frequency_offset": "32000000000000.0",
+              "cr": "0.0000238"
+            },
+            {
+              "frequency_offset": "32500000000000.0",
+              "cr": "0.0000226"
+            },
+            {
+              "frequency_offset": "33000000000000.0",
+              "cr": "0.0000203"
+            },
+            {
+              "frequency_offset": "33500000000000.0",
+              "cr": "0.0000148"
+            },
+            {
+              "frequency_offset": "34000000000000.0",
+              "cr": "0.0000109"
+            },
+            {
+              "frequency_offset": "34500000000000.0",
+              "cr": "0.0000098"
+            },
+            {
+              "frequency_offset": "35000000000000.0",
+              "cr": "0.0000105"
+            },
+            {
+              "frequency_offset": "35500000000000.0",
+              "cr": "0.0000117"
+            },
+            {
+              "frequency_offset": "36000000000000.0",
+              "cr": "0.0000125"
+            },
+            {
+              "frequency_offset": "36500000000000.0",
+              "cr": "0.0000121"
+            },
+            {
+              "frequency_offset": "37000000000000.0",
+              "cr": "0.0000109"
+            },
+            {
+              "frequency_offset": "37500000000000.0",
+              "cr": "0.0000098"
+            },
+            {
+              "frequency_offset": "38000000000000.0",
+              "cr": "0.0000082"
+            },
+            {
+              "frequency_offset": "38500000000000.0",
+              "cr": "0.0000066"
+            },
+            {
+              "frequency_offset": "39000000000000.0",
+              "cr": "0.0000047"
+            },
+            {
+              "frequency_offset": "39500000000000.0",
+              "cr": "0.0000027"
+            },
+            {
+              "frequency_offset": "40000000000000.0",
+              "cr": "0.0000019"
+            },
+            {
+              "frequency_offset": "40500000000000.0",
+              "cr": "0.0000012"
+            },
+            {
+              "frequency_offset": "41000000000000.0",
+              "cr": "0.0000004"
+            },
+            {
+              "frequency_offset": "41500000000000.0",
+              "cr": "0.0000002"
+            },
+            {
+              "frequency_offset": "42000000000000.0",
+              "cr": "0.0000001"
+            }
+          ]
+        }
+      ],
+      "Span": [
+        {
+          "power_mode": true,
+          "max_fiber_lineic_loss_for_raman": "0.25",
+          "target_extended_gain": "2.5",
+          "max_length": "150.0",
+          "length_units": "km",
+          "max_loss": "28.0",
+          "padding": "10.0",
+          "EOL": "0.0",
+          "con_in": "0.0",
+          "con_out": "0.0",
+          "delta_power_range_dict_db": {
+            "min_value": "-2.0",
+            "max_value": "3.0",
+            "step": "0.5"
+          },
+          "span_loss_ref": "20.0",
+          "power_slope": "0.3",
+          "voa_margin": "1.0",
+          "voa_step": "0.5"
+        }
+      ],
+      "Roadm": [
+        {
+          "type_variety": "default",
+          "target_pch_out_db": "-20.0",
+          "add_drop_osnr": "38.0",
+          "pmd": "0.0"
+        }
+      ],
+      "SI": [
+        {
+          "f_min": "191300000000000.0",
+          "baud_rate": "32000000000.0",
+          "f_max": "195100000000000.0",
+          "spacing": "50000000000.0",
+          "power_dbm": "0.0",
+          "roll_off": "0.15",
+          "tx_osnr": "40.0",
+          "sys_margins": "2.0",
+          "power_range_dict_db": {
+            "min_value": "0.0",
+            "max_value": "0.0",
+            "step": "1.0"
+          }
+        }
+      ],
+      "Transceiver": [
+        {
+          "type_variety": "vendorA_trx-type1",
+          "frequency": {
+            "min": "191350000000000.0",
+            "max": "196100000000000.0"
+          },
+          "mode": [
+            {
+              "format": "mode 1",
+              "baud_rate": "32000000000.0",
+              "OSNR": "11.0",
+              "bit_rate": "100000000000.0",
+              "roll_off": "0.15",
+              "tx_osnr": "40.0",
+              "min_spacing": "37500000000.0",
+              "cost": "1.0"
+            },
+            {
+              "format": "mode 2",
+              "baud_rate": "66000000000.0",
+              "OSNR": "15.0",
+              "bit_rate": "200000000000.0",
+              "roll_off": "0.15",
+              "tx_osnr": "40.0",
+              "min_spacing": "75000000000.0",
+              "cost": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    "extra-eqpts": [
+      {
+        "name": "api-transceivers",
+        "gnpy-eqpt-config:equipment": {
+          "Transceiver": [
+            {
+              "type_variety": "Voyager",
+              "frequency": {
+                "min": "191350000000000.0",
+                "max": "196100000000000.0"
+              },
+              "mode": [
+                {
+                  "format": "mode 1",
+                  "baud_rate": "32000000000.0",
+                  "OSNR": "12.0",
+                  "bit_rate": "100000000000.0",
+                  "roll_off": "0.15",
+                  "tx_osnr": "40.0",
+                  "min_spacing": "37500000000.0",
+                  "cost": "1.0"
+                },
+                {
+                  "format": "mode 3",
+                  "baud_rate": "44000000000.0",
+                  "OSNR": "18.0",
+                  "bit_rate": "300000000000.0",
+                  "roll_off": "0.15",
+                  "tx_osnr": "40.0",
+                  "min_spacing": "62500000000.0",
+                  "cost": "1.0"
+                },
+                {
+                  "format": "mode 2",
+                  "baud_rate": "66000000000.0",
+                  "OSNR": "21.0",
+                  "bit_rate": "400000000000.0",
+                  "roll_off": "0.15",
+                  "tx_osnr": "40.0",
+                  "min_spacing": "75000000000.0",
+                  "cost": "1.0"
+                },
+                {
+                  "format": "mode 4",
+                  "baud_rate": "66000000000.0",
+                  "OSNR": "16.0",
+                  "bit_rate": "200000000000.0",
+                  "roll_off": "0.15",
+                  "tx_osnr": "40.0",
+                  "min_spacing": "75000000000.0",
+                  "cost": "1.0"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "extra-configs": [
+      {
+        "name": "api-custom-edfa.json",
+        "gnpy-edfa-config:edfa-config": {
+          "f_min": "191275000000000.0",
+          "f_max": "196125000000000.0",
+          "nf_ripple": [
+            "0.4372876328262819",
+            "0.4372876328262819",
+            "0.41270842850729195",
+            "0.38814205928193013",
+            "0.36358851509924695",
+            "0.3390191214858807",
+            "0.30474360397422756",
+            "0.27048596623174515",
+            "0.23624619427167134",
+            "0.202035284929368",
+            "0.1694483010211072",
+            "0.13687829834471027",
+            "0.1043252636301016",
+            "0.07184040799914815",
+            "0.061288823415841555",
+            "0.050742731588695494",
+            "0.04020212822983975",
+            "0.029667009055877668",
+            "0.01913736978785662",
+            "0.00861320615127981",
+            "-0.010157321677553965",
+            "-0.028982516728038848",
+            "-0.04779792991567815",
+            "-0.06660356886269536",
+            "-0.06256260169582961",
+            "-0.05832916277634124",
+            "-0.05409792133358102",
+            "-0.04990610405914272",
+            "-0.05078533294804249",
+            "-0.05166410580536087",
+            "-0.05254242298580185",
+            "-0.05342028484370278",
+            "-0.051742390657545205",
+            "-0.050039429413028365",
+            "-0.048337350303318156",
+            "-0.04663615264317309",
+            "-0.04493583574805963",
+            "-0.043236398934156144",
+            "-0.035622012697103154",
+            "-0.027999803010447587",
+            "-0.02038153550619876",
+            "-0.012779471908040341",
+            "-0.006436207679519103",
+            "-0.000096221623730266",
+            "0.006240488799898697",
+            "0.012573926129294415",
+            "0.021418708618354456",
+            "0.030289222542492025",
+            "0.03915515813685565",
+            "0.047899419704645264",
+            "0.04256372893215024",
+            "0.03723078993416436",
+            "0.03190060058247842",
+            "0.02657315875107553",
+            "0.021248462316134083",
+            "0.01605877647020772",
+            "0.02326948274513522",
+            "0.03047647598902483",
+            "0.037679759069084225",
+            "0.044883315610536455",
+            "0.052470799141237305",
+            "0.06005437964543287",
+            "0.0676340601339394",
+            "0.07521193198077789",
+            "0.08415906712621996",
+            "0.09310160456603413",
+            "0.1020395478432815",
+            "0.11079585523492333",
+            "0.1018180306253394",
+            "0.09284481475528361",
+            "0.0838762040768461",
+            "0.07482015390297145",
+            "0.05670549786742816",
+            "0.03860013139908377",
+            "0.020504047353947653",
+            "0.0024172385953583",
+            "-0.015660302006048",
+            "-0.03372858157230583",
+            "-0.07037375788020579",
+            "-0.10709599992470213",
+            "-0.14379944379052215",
+            "-0.18048410390821285",
+            "-0.20911178784023846",
+            "-0.23772399031437283",
+            "-0.26632156113294336",
+            "-0.2949045115165272",
+            "-0.30206775396360075",
+            "-0.30915729645781326",
+            "-0.31624321721895354",
+            "-0.3233255190215882",
+            "-0.32037911876162584",
+            "-0.3172854168606314",
+            "-0.31419329378173544",
+            "-0.31110274831665313",
+            "-0.3110761646066259",
+            "-0.3110761646066259"
+          ],
+          "dgt": [
+            "1.0",
+            "1.017807767853702",
+            "1.0356155337864215",
+            "1.0534217504465226",
+            "1.0712204022764056",
+            "1.0895983485572227",
+            "1.108555289615659",
+            "1.1280891949729075",
+            "1.1476135933863398",
+            "1.1672278304018044",
+            "1.1869318618366975",
+            "1.2067249615595257",
+            "1.2264996957264114",
+            "1.2428104897182262",
+            "1.2556591482982988",
+            "1.2650555289898042",
+            "1.2744470198196236",
+            "1.2838336236692311",
+            "1.2932153453410835",
+            "1.3040618749785347",
+            "1.316383926863083",
+            "1.3301807335621048",
+            "1.3439818461440451",
+            "1.3598972673004606",
+            "1.3779439775587023",
+            "1.3981208704326855",
+            "1.418273806730323",
+            "1.4340878115214444",
+            "1.445565137158368",
+            "1.45273959485914",
+            "1.4599103316162523",
+            "1.4670307626366115",
+            "1.474100442252211",
+            "1.48111939735681",
+            "1.488134243479226",
+            "1.495145456062699",
+            "1.502153039909686",
+            "1.5097346239790443",
+            "1.5178910621476225",
+            "1.5266220576235803",
+            "1.5353620432989845",
+            "1.545374152761467",
+            "1.5566577309558969",
+            "1.569199764184379",
+            "1.5817353179379183",
+            "1.5986915141218316",
+            "1.6201194134191075",
+            "1.6460167077689267",
+            "1.6719047669939942",
+            "1.6918150918099673",
+            "1.7057507692361864",
+            "1.7137640932265894",
+            "1.7217732861435076",
+            "1.7297783508684146",
+            "1.737780757913635",
+            "1.7459181197626403",
+            "1.7541903672600494",
+            "1.7625959636196327",
+            "1.7709972329654864",
+            "1.7793941781790852",
+            "1.7877868031023945",
+            "1.7961751115773796",
+            "1.8045606557581335",
+            "1.8139629377087627",
+            "1.824381436842932",
+            "1.835814081380705",
+            "1.847275503201129",
+            "1.862235672444246",
+            "1.8806927939516411",
+            "1.9026104247588487",
+            "1.9245345552113182",
+            "1.9482128147680253",
+            "1.9736443063300082",
+            "2.0008103857988204",
+            "2.0279625371819305",
+            "2.055100772005235",
+            "2.082225099873648",
+            "2.1183028432496016",
+            "2.16337565384239",
+            "2.2174389328192197",
+            "2.271520771371253",
+            "2.322373696229342",
+            "2.3699990328716107",
+            "2.414398437185221",
+            "2.4587748041127506",
+            "2.499446286796604",
+            "2.5364027376452056",
+            "2.5696460593920065",
+            "2.602860350286428",
+            "2.630396440815385",
+            "2.6521732021128046",
+            "2.6681935771243177",
+            "2.6841217449620203",
+            "2.6947834587664494",
+            "2.705443819238505",
+            "2.714526681131686"
+          ],
+          "gain_ripple": [
+            "0.07704745697916238",
+            "0.06479749697916048",
+            "0.05257029697916238",
+            "0.040326236979161934",
+            "0.028098946979159933",
+            "0.01393231697916164",
+            "-0.002172653020839021",
+            "-0.01819858302084043",
+            "-0.03218106302083967",
+            "-0.042428283020839785",
+            "-0.05095282302083959",
+            "-0.05947139302083926",
+            "-0.06968090302083851",
+            "-0.07844600302084004",
+            "-0.08407607302083875",
+            "-0.0865687230208394",
+            "-0.08906007302083907",
+            "-0.0913487130208388",
+            "-0.09343261302083761",
+            "-0.09717347302083823",
+            "-0.1027863830208382",
+            "-0.11089282302084058",
+            "-0.11963431302083904",
+            "-0.1279646530208396",
+            "-0.13525493302083902",
+            "-0.1409032730208395",
+            "-0.14591937302083835",
+            "-0.14823350302084037",
+            "-0.1484450830208388",
+            "-0.1455411330208385",
+            "-0.14160178302083892",
+            "-0.1353792530208402",
+            "-0.12789859302083784",
+            "-0.11916081302083725",
+            "-0.11041488302083735",
+            "-0.10103437302083762",
+            "-0.09101254302083817",
+            "-0.07868024302083754",
+            "-0.06468462302083822",
+            "-0.051112303020840244",
+            "-0.039618433020837784",
+            "-0.028748483020837767",
+            "-0.016475303020840215",
+            "-0.006936193020838033",
+            "-0.001576313020837716",
+            "0.000710466979160884",
+            "0.004043586979161517",
+            "0.006965146979162284",
+            "0.00842583697916055",
+            "0.00874012697916271",
+            "0.00936596697916059",
+            "0.01030063697916006",
+            "0.011234826979162449",
+            "0.013321846979160057",
+            "0.01659282697915998",
+            "0.023488786979161347",
+            "0.03285456697916089",
+            "0.04072968697916224",
+            "0.04467697697916151",
+            "0.04551704697916037",
+            "0.04717897697916129",
+            "0.04946107697915991",
+            "0.05154489697916276",
+            "0.05447361697916264",
+            "0.05848224697916038",
+            "0.06916723697916183",
+            "0.08548825697916129",
+            "0.10802383697916085",
+            "0.13114358697916018",
+            "0.15216302697916007",
+            "0.17037189697916233",
+            "0.1767381569791624",
+            "0.1739275269791598",
+            "0.15945681697916214",
+            "0.14239527697916188",
+            "0.12276252697916235",
+            "0.10313984697916112",
+            "0.08731066697916035",
+            "0.07533675697916209",
+            "0.07114372697916238",
+            "0.07094413697916124",
+            "0.07091459697916136",
+            "0.0670723869791594",
+            "0.054956336979159914",
+            "0.038328296979159404",
+            "0.017572956979162058",
+            "-0.002813863020840301",
+            "-0.016792253020838643",
+            "-0.0246928330208398",
+            "-0.018326963020840026",
+            "-0.003619983020840322",
+            "0.02602813697916062",
+            "0.06245819697916133",
+            "0.09542181697916163",
+            "0.11822862697916037",
+            "0.1359703369791596"
+          ],
+          "nf_fit_coeff": [
+            {
+              "coef_order": 0,
+              "nf_coef": "0.000168241"
+            },
+            {
+              "coef_order": 1,
+              "nf_coef": "0.0469961"
+            },
+            {
+              "coef_order": 2,
+              "nf_coef": "0.0359549"
+            },
+            {
+              "coef_order": 3,
+              "nf_coef": "5.82851"
+            }
+          ]
+        }
+      }
+    ],
+    "gnpy-sim-params:sim-params": {
+      "raman_params": {
+        "order": 3
+      },
+      "nli_params": {
+        "dispersion_tolerance": "2.5"
+      }
+    }
+  }
+}
