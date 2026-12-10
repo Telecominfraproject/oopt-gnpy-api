@@ -4,8 +4,12 @@
 # @Date:   2025-02-03
 from pathlib import Path
 
+import pytest
+from gnpy.core.parameters import SimParams
 from gnpy.tools.convert_legacy_yang import yang_to_legacy
 
+from gnpyapi.core.exception.topology_error import TopologyError
+from gnpyapi.core.service import path_request_service
 from gnpyapi.core.service.path_request_service import PathRequestService
 from tests.utils.input import read_json_file
 
@@ -39,3 +43,49 @@ def test_legacy_path_request_success():
         equipment=equipment,
         service=service)
     assert result == expected_response
+
+
+@pytest.mark.parametrize("simulation_input", ["omitted", "empty", "custom"])
+def test_simulation_params_are_scoped_to_the_request(monkeypatch, simulation_input):
+    previous = {"raman_params": SimParams().raman_params.to_json(),
+                "nli_params": SimParams().nli_params.to_json()}
+    filename = "planning_demand_sim_params.json" if simulation_input == "custom" else "planning_demand_example.json"
+    document = read_json_file(TEST_REQ_DIR_LEGACY / filename)
+    design = path_request_service.designed_network
+    observed = []
+
+    def check_simulation_params(*args, **kwargs):
+        observed.append(SimParams().raman_params.order)
+        return design(*args, **kwargs)
+
+    monkeypatch.setattr(path_request_service, "designed_network", check_simulation_params)
+    try:
+        SimParams.set_params({"raman_params": {"order": 1}})
+        options = {}
+        if simulation_input != "omitted":
+            options["sim_params"] = document.get("gnpy-sim-params:sim-params", {})
+        result = PathRequestService.path_request(document["gnpy-api:topology"],
+                                                 document["gnpy-api:equipment"],
+                                                 document["gnpy-api:service"], **options)
+        assert result == read_json_file(TEST_RES_DIR / "planning_demand_res.json")
+        assert observed == [3 if simulation_input == "custom" else 2]
+        assert SimParams().raman_params.order == 1
+    finally:
+        SimParams.set_params(previous)
+
+
+def test_simulation_params_are_restored_after_a_computation_error():
+    previous = {"raman_params": SimParams().raman_params.to_json(),
+                "nli_params": SimParams().nli_params.to_json()}
+    document = read_json_file(TEST_REQ_DIR_LEGACY / "planning_demand_sim_params.json")
+    document["gnpy-api:topology"]["connections"][0]["from_node"] = "missing node"
+    try:
+        SimParams.set_params({"raman_params": {"order": 1}})
+        with pytest.raises(TopologyError):
+            PathRequestService.path_request(document["gnpy-api:topology"],
+                                            document["gnpy-api:equipment"],
+                                            document["gnpy-api:service"],
+                                            sim_params=document["gnpy-sim-params:sim-params"])
+        assert SimParams().raman_params.order == 1
+    finally:
+        SimParams.set_params(previous)
