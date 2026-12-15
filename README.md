@@ -42,6 +42,30 @@ curl --location 'http://localhost:8080/api/v1.0/path-request' --header 'Content-
 ```
 The example server runs over HTTP. Use a reverse proxy or uvicorn TLS settings for HTTPS.
 
+### Asynchronous topology registration
+
+Submit a standalone YANG or legacy topology with `POST /api/v1.0/topologies`:
+
+```bash
+curl -i 'http://localhost:8080/api/v1.0/topologies' \
+  --header 'Content-Type: application/json' \
+  --data @gnpyapi/exampledata/topology_example.json
+```
+
+The response is `202 Accepted` with an operation `id`, status `pending`, and a
+`Location` header pointing to `GET /api/v1.0/operations/{id}`. Validation runs
+after the response is sent. Poll that URL to observe `pending`, `running`,
+`completed` or `failed`. A completed operation contains a `resource` URL for
+`GET /api/v1.0/topologies/{id}`, which returns the submitted JSON. A failed
+operation contains an `error` with the existing `code`, `message` and
+`description` fields; no topology is created.
+
+Registration validates the topology format without equipment libraries or
+network design. Swagger includes standalone YANG and legacy examples.
+
+Topologies and operations are held in memory in one server process. Use a
+single Uvicorn worker; restarting the process loses all registered data.
+
 ## 🧪 Usage - Docker
 ```bash
 docker run --rm -p 8080:8080 gnpy-api
