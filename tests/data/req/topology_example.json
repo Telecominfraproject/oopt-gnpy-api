@@ -1,0 +1,34 @@
+{
+  "gnpy-network-topology:topology": {
+    "elements": [
+      {
+        "uid": "trx A",
+        "type": "Transceiver"
+      },
+      {
+        "uid": "fiber A to B",
+        "type": "Fiber",
+        "type_variety": "SSMF",
+        "params": {
+          "length": 80.0,
+          "length_units": "km",
+          "loss_coef": "0.2"
+        }
+      },
+      {
+        "uid": "trx B",
+        "type": "Transceiver"
+      }
+    ],
+    "connections": [
+      {
+        "from_node": "trx A",
+        "to_node": "fiber A to B"
+      },
+      {
+        "from_node": "fiber A to B",
+        "to_node": "trx B"
+      }
+    ]
+  }
+}
